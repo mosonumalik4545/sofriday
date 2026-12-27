@@ -163,3 +163,21 @@ export function sortProductsByCreatedAtDesc<T extends { createdAt?: any }>(
     return dateB - dateA;
   });
 }
+
+export function detectShoppingLinkType(
+  url?: string | null
+): 'amazon' | 'flipkart' | 'meesho' | 'other_store' | 'custom' {
+  if (!url || typeof url !== 'string') return 'custom';
+
+  try {
+    const hostname = new URL(url).hostname.toLowerCase();
+
+    if (hostname.includes('amazon.')) return 'amazon';
+    if (hostname.includes('flipkart.com')) return 'flipkart';
+    if (hostname.includes('meesho.com')) return 'meesho';
+
+    return 'other_store';
+  } catch {
+    return 'custom';
+  }
+}
