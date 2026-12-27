@@ -1,6 +1,23 @@
 
 export type SupportedLocale = 'en' | 'hi';
 
+export const LOCALE_OPTIONS: {
+  value: SupportedLocale;
+  label: string;
+  nativeLabel: string;
+}[] = [
+  {
+    value: 'en',
+    label: 'English',
+    nativeLabel: 'English',
+  },
+  {
+    value: 'hi',
+    label: 'Hindi',
+    nativeLabel: 'हिन्दी',
+  },
+];
+
 const translations: Record<SupportedLocale, Record<string, string>> = {
   en: {
     home: 'Home',
@@ -58,4 +75,3 @@ export function setLocale(locale: SupportedLocale): void {
     console.error('Unable to save locale:', error);
   }
 }
-
