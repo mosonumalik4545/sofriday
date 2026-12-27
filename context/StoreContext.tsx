@@ -121,11 +121,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       headers.set('Content-Type', 'application/json');
     }
 
-    if (protectedRequest) {
-      const token = getToken();
-      if (!token) throw new Error('Please sign in to the Admin Dashboard.');
-      headers.set('Authorization', `Bearer ${token}`);
-    }
+    const token = getToken();
+
+if (protectedRequest && !token) {
+  throw new Error('Please sign in to the Admin Dashboard.');
+}
+
+if (token) {
+  headers.set('Authorization', `Bearer ${token}`);
+}
 
     const response = await fetch(path, {
       ...options,
