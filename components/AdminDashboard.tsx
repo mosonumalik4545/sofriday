@@ -38,7 +38,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { useStore, type AdminAnalyticsSummaryData } from './context/StoreContext';
+import { useStore, type AdminAnalyticsSummaryData } from '../context/StoreContext';
 import type {
   AdItem,
   AdPlacement,
@@ -50,7 +50,7 @@ import type {
   PublicStoreData,
   SiteSettings,
   SupportedLocale,
-} from './types/store';
+} from '../types/store';
 import {
   formatAgeLabel,
   formatProductPrice,
@@ -62,10 +62,10 @@ import {
   isQualifiedViralProduct,
   isSafeClientUrl,
   sortProductsByCreatedAtDesc,
-} from './utils/formatters';
-import { LOCALE_OPTIONS } from './utils/i18n';
-import { AdEditorModal } from './AdEditorModal';
-import { ProductEditorModal } from './ProductEditorModal';
+} from '../utils/formatters';
+import { LOCALE_OPTIONS } from '../utils/i18n';
+import { AdEditorModal } from '../AdEditorModal';
+import { ProductEditorModal } from '../ProductEditorModal';
 
 type AdminTab = 'products' | 'ads' | 'archive' | 'categories' | 'branding' | 'analytics' | 'security';
 
