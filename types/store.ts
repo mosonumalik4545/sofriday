@@ -61,3 +61,18 @@ export interface StoreAd {
   [key: string]: any;
 }
 
+export const BUILTIN_PRODUCT_IMAGES = [
+  {
+    label: 'Watch',
+    url: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400',
+  },
+  {
+    label: 'Shoes',
+    url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400',
+  },
+  {
+    label: 'Camera',
+    url: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400',
+  },
+];
+
