@@ -111,7 +111,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const api = useCallback(async <T = any>(
+  const api = useCallback(async <T = any,>(
     path: string,
     options: RequestInit = {},
     protectedRequest = false
