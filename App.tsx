@@ -63,7 +63,7 @@ function AppShell() {
   const { store, isLoading } = useStore();
   const [routeState, setRouteState] = useState<ParsedRouteState>(() => parseLocationToRoute());
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategoryId, setSelectedCategoryId] = useState('cat-latest');
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>('cat-latest');
 
   useEffect(() => {
     const onPopState = () => {
@@ -130,7 +130,7 @@ function AppShell() {
     setMeta('meta[property="og:title"]', 'property', 'og:title', title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', desc);
     setMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
-    if (isSafeClientUrl(store.settings.logoUrl, true)) {
+    if (isSafeClientUrl(store.settings.logoUrl)) {
       const absLogo = store.settings.logoUrl.startsWith('http')
         ? store.settings.logoUrl
         : `${baseOrigin}${store.settings.logoUrl}`;
