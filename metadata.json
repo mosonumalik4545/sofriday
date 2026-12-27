@@ -1,0 +1,6 @@
+{
+  "name": "ViralFinds — Viral Gadgets On Instagram",
+  "description": "Discover trending viral gadgets from Instagram Reels with instant search, category curation, deal links, and a full-control Admin Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
